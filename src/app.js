@@ -401,7 +401,7 @@
   const TIME_LIMIT_MAX = 15;
 
   // Printed in Settings and beside What's New; matches the top entry of CHANGELOG.md.
-  const APP_VERSION = '1.13.0';
+  const APP_VERSION = '1.14.0';
 
   const asBool = (v, fallback) => (typeof v === 'boolean' ? v : fallback);
   const asOneOf = (v, allowed, fallback) => (allowed.includes(v) ? v : fallback);
@@ -779,43 +779,156 @@
   const ICON_STEP4 = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none"><g transform="translate(2.15 3.6) scale(0.82)"><path d="M2.6 10.2 C2.6 7.4 5 6 7.6 6.4 C9.4 6.7 11 7.6 12 8.4 C13 7.6 14.6 6.7 16.4 6.4 C19 6 21.4 7.4 21.4 10.2 C21.4 13.6 18.6 17.4 15.8 17.4 C13.9 17.4 12.7 16 12 14.6 C11.3 16 10.1 17.4 8.2 17.4 C5.4 17.4 2.6 13.6 2.6 10.2 Z" stroke="#f4a0a8" stroke-width="1.83" stroke-linejoin="round"></path><ellipse cx="7.7" cy="11" rx="2.3" ry="1.6" transform="rotate(-12 7.7 11)" stroke="#f4a0a8" stroke-width="1.59"></ellipse><ellipse cx="16.3" cy="11" rx="2.3" ry="1.6" transform="rotate(12 16.3 11)" stroke="#f4a0a8" stroke-width="1.59"></ellipse></g><path d="M12 7.6 L12 2.9 M9.7 5.2 L12 2.9 L14.3 5.2" stroke="#e6cb7e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".85"></path></svg>';
 
   // ---- Mask ----
-  function Mask({ comedy, tragedy, cracked, faceColor, lineColor, size, hat }) {
-    const FACE_D = 'M50 6 C26 6 13 26 13 52 C13 82 30 108 50 108 C70 108 87 82 87 52 C87 26 74 6 50 6 Z';
-    return h('svg', { viewBox: '0 0 100 110', width: size, height: size, style: { display: 'block', overflow: 'visible' } },
-      h('path', { key: 'face', d: FACE_D, fill: faceColor, stroke: lineColor, strokeWidth: 2.5 }),
-      h('path', { key: 'shadow', d: FACE_D, fill: 'none', stroke: '#000', strokeOpacity: 0.07, strokeWidth: 6 }),
-      h('circle', { key: 'dot', cx: 50, cy: 12, r: 3.5, fill: lineColor }),
-      comedy && h('g', { key: 'comedy' },
-        h('path', { d: 'M22 40 Q31 32 42 38', fill: 'none', stroke: lineColor, strokeWidth: 3, strokeLinecap: 'round' }),
-        h('path', { d: 'M58 38 Q69 32 78 40', fill: 'none', stroke: lineColor, strokeWidth: 3, strokeLinecap: 'round' }),
-        h('path', { d: 'M25 50 Q34 44 43 50 Q34 55 25 50 Z', fill: lineColor }),
-        h('path', { d: 'M57 50 Q66 44 75 50 Q66 55 57 50 Z', fill: lineColor }),
-        h('path', { d: 'M28 72 Q50 96 72 72', fill: 'none', stroke: lineColor, strokeWidth: 3, strokeLinecap: 'round' }),
-        h('path', { d: 'M28 72 Q50 88 72 72 Q50 96 28 72 Z', fill: lineColor, opacity: 0.45 })
-      ),
-      tragedy && h('g', { key: 'tragedy' },
-        h('path', { d: 'M22 38 Q31 44 42 40', fill: 'none', stroke: lineColor, strokeWidth: 3, strokeLinecap: 'round' }),
-        h('path', { d: 'M58 40 Q69 44 78 38', fill: 'none', stroke: lineColor, strokeWidth: 3, strokeLinecap: 'round' }),
-        h('path', { d: 'M25 52 Q34 47 43 53 Q34 57 25 52 Z', fill: lineColor }),
-        h('path', { d: 'M57 53 Q66 47 75 52 Q66 57 57 53 Z', fill: lineColor }),
-        h('path', { d: 'M38 58 Q36 66 38 72 Q41 66 38 58 Z', fill: lineColor, opacity: 0.5 }),
-        h('path', { d: 'M30 88 Q50 68 70 88', fill: 'none', stroke: lineColor, strokeWidth: 3, strokeLinecap: 'round' }),
-        h('path', { d: 'M30 88 Q50 76 70 88 Q50 68 30 88 Z', fill: lineColor, opacity: 0.4 })
-      ),
-      cracked && h(React.Fragment, { key: 'crack' },
-        h('path', { d: 'M54 6 L46 28 L60 48 L44 68 L58 92 L48 108', fill: 'none', stroke: '#0c0608', strokeWidth: 3, strokeLinejoin: 'round', opacity: 0.85 }),
-        h('path', { d: 'M54 6 L46 28 L60 48 L44 68 L58 92 L48 108', fill: 'none', stroke: 'rgba(255,80,60,.3)', strokeWidth: 1.2, strokeLinejoin: 'round' })
-      ),
-      hat && h('g', { key: 'hat' },
-        h('path', { d: 'M24 28 C18 20 10 10 4 6 C10 16 12 24 16 34 Z', fill: '#7b2ff7' }),
-        h('path', { d: 'M40 20 C40 10 46 2 50 -2 C54 2 60 10 60 20 Z', fill: '#ff3d8b' }),
-        h('path', { d: 'M76 28 C82 20 90 10 96 6 C90 16 88 24 84 34 Z', fill: '#4ade80' }),
-        h('path', { d: 'M16 32 Q50 4 84 32 Q50 20 16 32 Z', fill: '#8b5cf6' }),
-        h('circle', { cx: 5, cy: 6, r: 4, fill: '#ffd23f', stroke: '#b98a12', strokeWidth: 0.8 }),
-        h('circle', { cx: 50, cy: -1, r: 4, fill: '#ffd23f', stroke: '#b98a12', strokeWidth: 0.8 }),
-        h('circle', { cx: 95, cy: 6, r: 4, fill: '#ffd23f', stroke: '#b98a12', strokeWidth: 0.8 })
-      )
+  // Eight illustrated masks, one per seat (a player keeps theirs for as long as they keep
+  // their id). Lit from the top left: a base, a shadow side, a highlight, real eye holes and
+  // painted detail, on a 120x130 grid. Drawn as static markup we own, so it goes in as raw SVG
+  // like the icons above.
+  const INK = '#241216', HOLE = '#140a0f';
+  const almond = (cx, cy, w, h, mood) => {
+    // mood: 1 = smiling (outer corners up), -1 = sad (outer corners down), 0 = plain
+    const lx = cx - w, rx = cx + w;
+    const tilt = mood * 3;
+    return `M${lx} ${cy + tilt} Q${cx} ${cy - h} ${rx} ${cy - tilt} Q${cx} ${cy + h * 0.75} ${lx} ${cy + tilt} Z`;
+  };
+  const shut = (cx, cy, w) => `M${cx - w} ${cy} Q${cx} ${cy + 7} ${cx + w} ${cy}`;
+  const lashes = (cx, cy, w) => `M${cx - w * .5} ${cy + 4} l-2 4 M${cx} ${cy + 5} l0 4.5 M${cx + w * .5} ${cy + 4} l2 4`;
+
+  const M = [
+    { // 0 Sunny: porcelain comedy
+      name: 'Sunny', base: '#efe3c6', shade: '#d6c39b', hi: '#fbf4e3',
+      face: 'M60 8 C32 8 16 32 16 62 C16 98 36 124 60 124 C84 124 104 98 104 62 C104 32 88 8 60 8 Z',
+      eyes: [[42, 60, 12, 9], [78, 60, 12, 9]], mood: 1,
+      back: '',
+      paint: `<circle cx="32" cy="82" r="9" fill="#e68a7c" opacity=".55"/><circle cx="88" cy="82" r="9" fill="#e68a7c" opacity=".55"/>
+        <path d="M28 46 Q41 36 54 44 M66 44 Q79 36 92 46" stroke="#8a1c26" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M60 18 L67 27 L60 36 L53 27 Z" fill="#d9a441" stroke="#7a5a1c" stroke-width="1.4"/>
+        <path d="M38 90 Q60 114 82 90 Q60 101 38 90 Z" fill="${HOLE}" stroke="#a3262f" stroke-width="2.6" stroke-linejoin="round"/>`,
+    },
+    { // 1 Imp: red lacquer devil with gold horns
+      name: 'Imp', base: '#b9332f', shade: '#8e2326', hi: '#d95a4c',
+      face: 'M24 46 C24 24 40 14 60 14 C80 14 96 24 96 46 C100 60 98 80 92 94 C84 112 72 122 60 122 C48 122 36 112 28 94 C22 80 20 60 24 46 Z',
+      eyes: [[43, 60, 12, 8], [77, 60, 12, 8]], mood: -1,
+      back: `<path d="M32 36 C20 28 14 14 18 0 C26 14 36 20 46 22 Z" fill="#d9a441" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 22 C22 14 21 8 22 3" stroke="#f2cd72" stroke-width="2" fill="none"/>
+        <path d="M88 36 C100 28 106 14 102 0 C94 14 84 20 74 22 Z" fill="#d9a441" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M96 22 C98 14 99 8 98 3" stroke="#a87b26" stroke-width="2" fill="none"/>`,
+      paint: `<path d="M28 48 L52 54 M92 48 L68 54" stroke="#f2cd72" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M60 24 L64 34 L60 40 L56 34 Z" fill="#f2cd72"/>
+        <path d="M36 88 Q60 108 84 88 Q60 98 36 88 Z" fill="${HOLE}"/>
+        <path d="M44 92 L48 101 L52 94 Z M76 92 L72 101 L68 94 Z" fill="#f3ead6"/>
+        <path d="M28 48 C27 70 32 98 60 116 C88 98 93 70 92 48" stroke="#f2cd72" stroke-width="1.6" fill="none" opacity=".7"/>`,
+    },
+    { // 2 Gilt: gold Colombina half mask with feathers
+      name: 'Gilt', base: '#d9a441', shade: '#a97a24', hi: '#f6d77d', half: true,
+      face: 'M6 58 C12 42 32 38 60 44 C88 38 108 42 114 58 C110 78 94 90 76 84 C69 82 65 76 60 76 C55 76 51 82 44 84 C26 90 10 78 6 58 Z',
+      eyes: [[38, 62, 14, 9], [82, 62, 14, 9]], mood: 1,
+      back: `<path d="M22 48 C6 30 4 10 14 0 C16 20 26 34 34 44 Z" fill="#2f7f86" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M14 4 C14 22 22 36 30 44" stroke="#1e5a60" stroke-width="1.6" fill="none"/>
+        <path d="M32 44 C24 22 30 6 42 0 C40 18 42 32 44 42 Z" fill="#7a2d64" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M41 3 C38 18 40 32 42 42" stroke="#57204a" stroke-width="1.6" fill="none"/>
+        <path d="M12 74 C8 90 12 104 4 118" stroke="#a3192b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M108 74 C112 90 108 104 116 118" stroke="#a3192b" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+      paint: `<path d="M22 56 C26 48 34 46 40 50 M98 56 C94 48 86 46 80 50" stroke="#6b3e12" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M18 70 Q26 76 22 82 M102 70 Q94 76 98 82" stroke="#6b3e12" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <circle cx="60" cy="54" r="3.6" fill="#a3192b" stroke="#6b3e12" stroke-width="1.2"/>`,
+    },
+    { // 3 Pierrot: tall white face, black cap, blue tear
+      name: 'Pierrot', base: '#f5f1e8', shade: '#d9d2c4', hi: '#ffffff',
+      face: 'M60 6 C80 6 90 32 89 62 C88 96 76 126 60 126 C44 126 32 96 31 62 C30 32 40 6 60 6 Z',
+      eyes: [[48, 62, 9, 7], [72, 62, 9, 7]], mood: -1,
+      back: '',
+      paint: `<path d="M33 40 C34 18 44 6 60 6 C76 6 86 18 87 40 C78 30 70 28 60 28 C50 28 42 30 33 40 Z" fill="#2b3a78" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M40 22 C46 14 54 11 60 11" stroke="#4a5ca8" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="60" cy="4" r="6" fill="#2b3a78" stroke="${INK}" stroke-width="2"/>
+        <path d="M40 50 Q48 46 55 51 M65 51 Q72 46 80 50" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M73 74 C70 80 70 84 73 86 C76 84 76 80 73 74 Z" fill="#2e5bb0"/>
+        <path d="M54 98 C56 95 59 96 60 98 C61 96 64 95 66 98 C64 103 60 104 60 104 C60 104 56 103 54 98 Z" fill="#a3192b"/>`,
+    },
+    { // 4 Beak: leather long-nosed half mask
+      name: 'Beak', base: '#8c5835', shade: '#6a3d22', hi: '#b5805a', half: false, stickTop: 76,
+      face: 'M20 42 C20 22 38 10 60 10 C82 10 100 22 100 42 C100 62 92 76 78 80 L42 80 C28 76 20 62 20 42 Z',
+      eyes: [[42, 52, 10, 8], [78, 52, 10, 8]], mood: 0,
+      back: '',
+      paint: `<path d="M34 30 Q42 26 50 30 M70 30 Q78 26 86 30" stroke="#4a2a16" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M44 22 Q60 18 76 22" stroke="#4a2a16" stroke-width="1.6" fill="none"/>
+        <path d="M52 48 C62 50 78 58 96 74 C106 83 114 94 116 104 C117 109 112 110 108 106 C96 94 80 86 62 80 C54 77 50 70 50 62 C50 55 50 50 52 48 Z" fill="#9a6440" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M58 54 C72 60 88 70 102 86" stroke="#c08a62" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M60 78 C76 84 92 92 106 104" stroke="#5a321b" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="84" cy="74" r="2.6" fill="#6a3d22"/>`,
+    },
+    { // 5 Queen: porcelain with a gold crown and blue lips
+      name: 'Queen', base: '#f0e6cc', shade: '#d4c299', hi: '#fcf6e6',
+      face: 'M60 22 C36 22 20 42 20 68 C20 100 38 124 60 124 C82 124 100 100 100 68 C100 42 84 22 60 22 Z',
+      eyes: [[44, 68, 11, 8], [76, 68, 11, 8]], mood: 1,
+      back: `<path d="M24 38 L20 6 L38 22 L48 0 L60 18 L72 0 L82 22 L100 6 L96 38 C84 30 72 28 60 28 C48 28 36 30 24 38 Z" fill="#d9a441" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="20" cy="6" r="3.4" fill="#f6d77d" stroke="${INK}" stroke-width="1.4"/><circle cx="48" cy="1" r="3.4" fill="#f6d77d" stroke="${INK}" stroke-width="1.4"/><circle cx="72" cy="1" r="3.4" fill="#f6d77d" stroke="${INK}" stroke-width="1.4"/><circle cx="100" cy="6" r="3.4" fill="#f6d77d" stroke="${INK}" stroke-width="1.4"/>
+        <circle cx="60" cy="24" r="4.2" fill="#a3192b" stroke="${INK}" stroke-width="1.4"/><circle cx="36" cy="27" r="3" fill="#2e5bb0"/><circle cx="84" cy="27" r="3" fill="#2e5bb0"/>`,
+      paint: `<path d="M31 56 Q44 48 56 55 M64 55 Q76 48 89 56" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M48 100 Q54 96 60 99 Q66 96 72 100 Q60 108 48 100 Z" fill="#2e5bb0"/>
+        <circle cx="82" cy="94" r="2" fill="${INK}"/>`,
+    },
+    { // 6 Bauta: square gilded jaw, no mouth
+      name: 'Bauta', base: '#ece2cb', shade: '#cdbd98', hi: '#faf4e6',
+      face: 'M24 30 C24 14 40 8 60 8 C80 8 96 14 96 30 L98 70 C98 82 94 90 104 104 C90 106 80 112 76 124 L44 124 C40 112 30 106 16 104 C26 90 22 82 22 70 Z',
+      eyes: [[43, 52, 11, 8], [77, 52, 11, 8]], mood: 0,
+      back: '',
+      paint: `<path d="M30 38 Q43 30 54 38 M66 38 Q77 30 90 38" stroke="#b8862c" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M60 30 L60 74 M54 74 L66 74" stroke="#b8862c" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M28 84 C40 92 52 94 60 94 C68 94 80 92 92 84" stroke="#b8862c" stroke-width="2.6" fill="none"/>
+        <path d="M30 108 L44 116 L60 110 L76 116 L90 108" stroke="#b8862c" stroke-width="2" fill="none" stroke-linejoin="round"/>`,
+    },
+    { // 7 Gatto: cat with painted stripes
+      name: 'Gatto', base: '#f1e7d0', shade: '#d4c39f', hi: '#fcf7ea',
+      face: 'M22 40 L18 6 L44 24 C50 22 70 22 76 24 L102 6 L98 40 C104 54 104 72 98 88 C90 110 76 122 60 122 C44 122 30 110 22 88 C16 72 16 54 22 40 Z',
+      eyes: [[43, 62, 12, 8], [77, 62, 12, 8]], mood: 1,
+      back: '',
+      paint: `<path d="M24 14 L36 26 L26 32 Z M96 14 L84 26 L94 32 Z" fill="#e68a7c"/>
+        <path d="M60 26 L56 40 M60 26 L64 40 M48 28 L46 38 M72 28 L74 38" stroke="#3a2a2e" stroke-width="3" stroke-linecap="round"/>
+        <path d="M22 66 L32 68 M20 76 L32 74 M98 66 L88 68 M100 76 L88 74" stroke="#3a2a2e" stroke-width="3" stroke-linecap="round"/>
+        <path d="M54 80 L66 80 L60 88 Z" fill="#c9566a" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M60 88 L60 94 M60 94 Q53 100 46 96 M60 94 Q67 100 74 96" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M36 92 L14 90 M36 98 L16 102 M84 92 L106 90 M84 98 L104 102" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/>`,
+    },
+  ];
+
+
+  const MASK_HAT = '<g transform="translate(10 6)"><path d="M24 28 C18 20 10 10 4 6 C10 16 12 24 16 34 Z" fill="#7b2ff7"/><path d="M40 20 C40 10 46 2 50 -2 C54 2 60 10 60 20 Z" fill="#ff3d8b"/><path d="M76 28 C82 20 90 10 96 6 C90 16 88 24 84 34 Z" fill="#4ade80"/><path d="M16 32 Q50 4 84 32 Q50 20 16 32 Z" fill="#8b5cf6"/><circle cx="5" cy="6" r="4" fill="#ffd23f" stroke="#b98a12" stroke-width="0.8"/><circle cx="50" cy="-1" r="4" fill="#ffd23f" stroke="#b98a12" stroke-width="0.8"/><circle cx="95" cy="6" r="4" fill="#ffd23f" stroke="#b98a12" stroke-width="0.8"/></g>';
+  let maskUid = 0;
+  function maskMarkup(kind, eyes, hat, clipId) {
+    const m = M[((kind % M.length) + M.length) % M.length];
+    let s = m.back;
+    s += `<clipPath id="${clipId}"><path d="${m.face}"/></clipPath>`;
+    s += `<path d="${m.face}" fill="${m.base}"/>`;
+    s += `<g clip-path="url(#${clipId})"><ellipse cx="102" cy="96" rx="58" ry="66" fill="${m.shade}"/><ellipse cx="40" cy="34" rx="22" ry="14" fill="${m.hi}" opacity=".85" transform="rotate(-20 40 34)"/></g>`;
+    s += `<path d="${m.face}" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    s += m.paint;
+    m.eyes.forEach(([cx, cy, w, h]) => {
+      if (eyes === 'closed') {
+        s += `<path d="${shut(cx, cy, w)}" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="${lashes(cx, cy, w)}" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
+      } else {
+        const mood = eyes === 'cracked' ? -1 : m.mood;
+        s += `<path d="${almond(cx, cy, w, h, mood)}" fill="${HOLE}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+        s += `<path d="${almond(cx, cy, w, h, mood)}" fill="none" stroke="${m.shade}" stroke-width="1.2" transform="translate(0 1.6)" opacity=".9"/>`;
+      }
+    });
+    if (eyes === 'cracked') {
+      const a = m.half;
+      s += `<path d="M64 ${a ? 40 : 10} L54 ${a ? 54 : 34} L68 ${a ? 64 : 56} L52 ${a ? 76 : 80} L62 ${a ? 86 : 100} L56 ${a ? 88 : 122}" fill="none" stroke="${HOLE}" stroke-width="3.4" stroke-linejoin="round"/>`
+        + `<path d="M68 ${a ? 64 : 56} L80 ${a ? 68 : 62}" stroke="${HOLE}" stroke-width="2.4"/>`
+        + `<path d="M65 ${a ? 42 : 12} L56 ${a ? 55 : 35} L70 ${a ? 64 : 56}" fill="none" stroke="#fff8e8" stroke-width="1.2" opacity=".8"/>`;
+    }
+    if (hat) s += MASK_HAT;
+    return s;
+  }
+
+  // Same footprint as the old mask: a size x size box, so no layout around it moves.
+  function Mask({ kind, cracked, size, hat }) {
+    const idRef = React.useRef(null);
+    if (!idRef.current) idRef.current = 'masq-mask-' + (++maskUid);
+    const html = React.useMemo(
+      () => maskMarkup(kind || 0, cracked ? 'cracked' : 'open', !!hat, idRef.current),
+      [kind, cracked, hat]
     );
+    return h('svg', {
+      viewBox: '0 0 120 130', width: size, height: size, 'aria-hidden': 'true',
+      style: { display: 'block', overflow: 'visible' },
+      dangerouslySetInnerHTML: { __html: html },
+    });
   }
 
   // ---- App: game state + logic ----
@@ -1179,9 +1292,24 @@
       const jesterIndices = new Set(roundJesterIndices);
       // Round state is keyed by id, never by name: two players called "Alex" are two players.
       const playerId = (i) => ((st.playerKeys && st.playerKeys[i] != null) ? st.playerKeys[i] : i);
+      // Each player's mask. Everyone wants mask (id % 8) so it follows the player, not the
+      // seat; ids only grow, so two players can want the same one, and the later id steps to
+      // the next free mask. With more than eight players the set runs out and masks repeat.
+      const maskKinds = (() => {
+        const out = [];
+        const used = new Set();
+        st.playerList.map((_, i) => [playerId(i), i]).sort((x, y) => x[0] - y[0]).forEach(([id, i]) => {
+          let k = id % 8;
+          if (used.size < 8) while (used.has(k)) k = (k + 1) % 8;
+          used.add(k);
+          out[i] = k;
+        });
+        return out;
+      })();
       const players = st.playerList.map((name, i) => ({
         id: playerId(i),
         name,
+        kind: maskKinds[i],
         comedy: i % 2 === 0,
         tragedy: i % 2 !== 0,
         face: faceColors[i % faceColors.length],
@@ -1285,6 +1413,7 @@
         const fakeWord = st.gameMode === 'words' && st.jesterGetsRole ? (roundJesterWordMap[p.id] || null) : null;
         return {
           name: p.name,
+          kind: p.kind,
           disguise: fakeRole
             ? 'Posed as ' + fakeRole
             : (fakeWord ? 'Held the fake word ' + fakeWord : null),
@@ -1299,6 +1428,7 @@
         actOnePlayers, allSeen,
         showOverlay: !!ap,
         apName: ap ? ap.name : '',
+        apKind: ap ? ap.kind : 0,
         apComedy: ap ? ap.comedy : true, apTragedy: ap ? ap.tragedy : false,
         apFace: ap ? ap.face : '#efe4c8', apLine: ap ? ap.line : '#7a1620',
         apRole: apRoleShown,
@@ -1565,7 +1695,7 @@
           const onlyOne = st.playerList.length <= 1;
           return {
             name, pid, editing, removing, onlyOne,
-            comedy: p.comedy, tragedy: p.tragedy, face: p.face, line: p.line,
+            kind: p.kind, comedy: p.comedy, tragedy: p.tragedy, face: p.face, line: p.line,
             editVal: editing ? st.editingVal : name,
             onEditTap: () => this.setState({ editingIdx: i, editingVal: name }),
             onEditChange: (e) => this.setState({ editingVal: e.target.value }),
@@ -1803,6 +1933,7 @@
         duelWordFor: (id) => (st.roundDuelWords || {})[id] || null,
         wine, crimson, ivoryFace,
         hasJester: jesterReveals.length > 0,
+        revealKind: jesterReveals.length ? jesterReveals[0].kind : 0,
         jesterReveals,
         revealNameSize: jesterReveals.length > 1 ? '26px' : '34px',
         jesterRevealHeading: jesterReveals.length === 0
@@ -2678,7 +2809,7 @@
               h('div', { style: css('overflow:hidden; min-height:0;') },
                 h('div', { style: css('display:flex; align-items:center; gap:12px; padding:10px 14px; background:var(--m-lift); border-radius:14px; border:1px solid var(--m-border-med); animation:masq-rise .25s ease both;') },
                   h('div', { style: css('flex:none; width:40px; height:40px; border-radius:50%; background:var(--m-avatar-bg); border:1px solid var(--m-border-strong); display:flex; align-items:center; justify-content:center;') },
-                    h(Mask, { comedy: p.comedy, tragedy: p.tragedy, cracked: false, faceColor: p.face, lineColor: p.line, size: 26, hat: v.jesterMode })
+                    h(Mask, { kind: p.kind, comedy: p.comedy, tragedy: p.tragedy, cracked: false, faceColor: p.face, lineColor: p.line, size: 26, hat: v.jesterMode })
                   ),
                   p.editing
                     ? h('input', { onChange: p.onEditChange, onKeyDown: p.onEditKeyDown, onBlur: p.onEditBlur, value: p.editVal, style: css("flex:1; padding:6px 10px; background:var(--m-lift-strong); border:1px solid var(--m-accent); border-radius:8px; color:var(--m-text); font-family:'Gambetta',serif; font-size:17px; outline:none;") })
@@ -2724,7 +2855,7 @@
           h('div', { style: css('display:flex; flex-direction:column; gap:8px;') },
             v.actOnePlayers.map((p, i) => h('div', { key: i, ...press(p.onTap), className: 'masq-btn', style: css(`display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:14px; cursor:pointer; background:${p.rowBg}; border:${p.rowBorder};`) },
               h('div', { style: css('flex:none; width:44px; height:44px; border-radius:50%; background:var(--m-avatar-bg); display:flex; align-items:center; justify-content:center; border:1px solid var(--m-border-strong);') },
-                h(Mask, { comedy: p.comedy, tragedy: p.tragedy, cracked: false, faceColor: p.face, lineColor: p.line, size: 30, hat: v.jesterMode })
+                h(Mask, { kind: p.kind, comedy: p.comedy, tragedy: p.tragedy, cracked: false, faceColor: p.face, lineColor: p.line, size: 30, hat: v.jesterMode })
               ),
               h('div', { style: css("flex:1; font-family:'Zodiak',serif; font-weight:600; font-size:17px; color:var(--m-text);") }, p.name),
               h('div', { style: css(`font-family:'Archivo',sans-serif; font-weight:500; font-size:12px; color:${p.labelColor};`) }, p.label)
@@ -2756,7 +2887,7 @@
                       onError: (e) => { e.target.style.display = 'none'; },
                       style: css(`width:${v.apArtW}; height:${v.apArtH}; object-fit:cover; object-position:${v.apArtFocus}; border-radius:8px; border:1px solid rgba(20,37,74,.35); box-shadow:0 6px 18px rgba(0,0,0,.4);`),
                     })
-                  : h(Mask, { comedy: v.apComedy, tragedy: v.apTragedy, cracked: v.apIsUndisguisedJester, faceColor: v.apFace, lineColor: v.apLine, size: 60, hat: v.jesterMode })
+                  : h(Mask, { kind: v.apKind, comedy: v.apComedy, tragedy: v.apTragedy, cracked: v.apIsUndisguisedJester, faceColor: v.apFace, lineColor: v.apLine, size: 60, hat: v.jesterMode })
               ),
               v.apIsUndisguisedJester && h(React.Fragment, null,
                 h('div', { style: css(`font-family:'Archivo',sans-serif; font-weight:500; font-size:11px; letter-spacing:.15em; text-transform:uppercase; text-decoration:underline; color:${v.apRoleColor};`) }, 'Role'),
@@ -2931,7 +3062,7 @@
           h('div', { style: css("font-family:'Zodiak',serif; font-weight:800; font-size:26px; color:var(--m-text-bright);") }, v.jesterRevealHeading),
           h('div', { style: css('margin-top:18px; animation:masq-float 5s ease-in-out infinite; position:relative;') },
             v.jesterMode && h('div', { className: 'j-rays' }),
-            h(Mask, { comedy: !v.hasJester, tragedy: v.hasJester, cracked: v.hasJester, faceColor: v.ivoryFace, lineColor: v.hasJester ? v.crimson : v.wine, size: 120, hat: v.jesterMode })
+            h(Mask, { kind: v.revealKind, comedy: !v.hasJester, tragedy: v.hasJester, cracked: v.hasJester, faceColor: v.ivoryFace, lineColor: v.hasJester ? v.crimson : v.wine, size: 120, hat: v.jesterMode })
           ),
           v.hasJester
             ? h('div', { style: css('margin-top:14px; display:flex; flex-direction:column; align-items:center; gap:9px; padding:0 26px;') },

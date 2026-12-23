@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.14.0 — 2026-12-22
+
+Every player gets a mask of their own.
+
+**Changed**
+- **Eight illustrated masks replace the two line drawings.** Sunny, Imp, Gilt, Pierrot,
+  Beak, Queen, Bauta and Gatto: porcelain, red lacquer, gold leaf and leather, each lit
+  from the top left with real eye holes and painted detail. They differ in outline, not
+  just colour, so the table can tell them apart at a glance.
+- **A player keeps their mask.** It follows the player's id rather than their seat, so
+  removing someone no longer hands everyone after them a new face. The Jester's own mask
+  is the one that cracks on the reveal.
+- Layout is unchanged: each mask fills the same box the old one did, and Jester Mode's
+  hat still sits on top.
+
 ## 1.13.0 — 2026-08-22
 
 Three of the four typefaces are replaced, and the last one gets some weight.
